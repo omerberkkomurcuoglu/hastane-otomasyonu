@@ -1,0 +1,126 @@
+<div *ngIf="control==1">
+    <div class="list-group my-1 " >
+        <a class="list-group-item d-flex align-items-center side-item" [routerLink]="['/home/appointment']">
+            <i class="fa-regular fa-calendar-check me-2"></i>
+            <p class="mb-0">Randevu Al</p>
+        </a>
+        <a  class="list-group-item d-flex align-items-center side-item"[routerLink]="['/home/lab']">
+            <i class="fa-solid fa-flask me-2"></i>
+            <p class="mb-0">Laboratuvar Sonuçlari </p>
+        </a>
+        
+    
+        <a  class="list-group-item  d-flex align-items-center side-item" [routerLink]="['/home/radiological']" >
+            <i class="fa-solid fa-x-ray me-2" ></i>
+            <p class="mb-0">Radyoloji Sonuçlari</p>
+        </a>
+        <a  class="list-group-item  d-flex align-items-center side-item"  [routerLink]="['/home/diseases']">
+            <i class="fa-solid fa-file-medical me-2"></i>
+            <p class="mb-0">Hastaliklarim</p>
+
+        </a>
+        <a class="list-group-item  d-flex align-items-center side-item"  [routerLink]="['/home/medicine']">
+            <i class="fa-solid fa-capsules me-2"></i>
+            <p class="mb-0">İlaçlarim</p>
+        </a>
+        <a  class="list-group-item  d-flex align-items-center side-item" [routerLink]="['/home/view-appointment']">
+            <i class="fa-solid fa-hand-dots me-2"></i>
+            
+            <p class="mb-0">Randevu Yönet</p>
+        </a>
+        <a class="list-group-item  d-flex align-items-center side-item">
+            <i class="fa-solid fa-notes-medical me-2"></i>
+            
+            <p class="mb-0">Raporlarım</p>
+        </a>
+        
+        <a class="list-group-item  d-flex align-items-center side-item">
+            <i class="fa-solid fa-person me-2"></i>
+            <p class="mb-0">VKE Hesapla</p>
+        </a>
+        <a  class="list-group-item  d-flex align-items-center side-item">
+            <i class="fa-solid fa-person-running me-2"></i>
+            <p class="mb-0">Fiziksel Aktivite Takibi</p>
+        </a>
+        <a class="list-group-item  d-flex align-items-center side-item">
+            <i class="fa-solid fa-file me-2"></i>
+            <p class="mb-0">Sigorta Bilgilerim</p>
+        </a>
+        <a href="#" class="list-group-item  d-flex align-items-center side-item">
+            <i class="fa-solid fa-file-invoice me-2"></i>
+            <p class="mb-0">Borç sorgula</p>
+        </a>
+        
+    </div>
+</div>
+<div *ngIf="control==2">
+    <div class="list-group ">
+        
+        <a class="list-group-item d-flex align-items-center side-item" [routerLink]="['/home/chechexaminations']">
+            <i class="fa-regular fa-calendar-check me-2"></i>
+            <p class="mb-0">Muayeneleri  Görüntüle</p>
+        </a>
+    </div>
+</div>
+
+
+<div *ngIf="control==3 && personal">
+    <div *ngIf="personal.department == 'Lab'" >
+        <div class="list-group ">
+            <a class="list-group-item d-flex align-items-center side-item" [routerLink]="['/home/managelab']">
+                <i class="fa-regular fa-calendar-check me-2"></i>
+                <p class="mb-0">{{personal.department_name}} Lab </p>
+            </a>
+        </div>
+    </div>
+    <div *ngIf="personal.department == 'Secretary'" >
+        <div class="list-group">        
+            <a class="list-group-item d-flex align-items-center side-item" [routerLink]="['/home/manageappointment']">
+                <i class="fa-regular fa-calendar-check me-2"></i>
+                <p class="mb-0">Muayeneleri Yönet </p>
+            </a>
+        </div>
+    </div>
+    <div *ngIf="personal.department == 'Admin'" >
+            <div class="list-group"   *ngIf="personal.department_name == 'Hospital-Manager'">        
+                <a class="list-group-item d-flex align-items-center side-item" [routerLink]="['/home/data-analysis']">
+                    <i class="fa-regular fa-calendar-check me-2"></i>
+                    <p class="mb-0">Veriler</p>
+                </a>
+            </div>
+            <div class="list-group">        
+                <a class="list-group-item d-flex align-items-center side-item" [routerLink]="['/home/manage-doctor']">
+                    <i class="fa-regular fa-calendar-check me-2"></i>
+                    <p class="mb-0">Doktor Yönet</p>
+                </a>
+            </div>
+            <div class="list-group">        
+                <a class="list-group-item d-flex align-items-center side-item" [routerLink]="['/home/manage-patient']">
+                    <i class="fa-regular fa-calendar-check me-2"></i>
+                    <p class="mb-0">Hasta Yönet </p>
+                </a>
+            </div>
+            <div class="list-group" *ngIf="personal.department_name == 'Super-Admin'">        
+                <a class="list-group-item d-flex align-items-center side-item" [routerLink]="['/home/manage-admin']">
+                    <i class="fa-regular fa-calendar-check me-2"></i>
+                    <p class="mb-0">Admin Yönet</p>
+                </a>
+            </div>
+            <div class="list-group">        
+                <a class="list-group-item d-flex align-items-center side-item" [routerLink]="['/home/manage-secretary']">
+                    <i class="fa-regular fa-calendar-check me-2"></i>
+                    <p class="mb-0">Sekreter Yönet</p>
+                </a>
+            </div>
+            <div class="list-group">        
+                <a class="list-group-item d-flex align-items-center side-item" [routerLink]="['/home/manage-personal']">
+                    <i class="fa-regular fa-calendar-check me-2"></i>
+                    <p class="mb-0">Personel Yönet</p>
+                </a>
+            </div>
+        
+        
+        
+        
+    </div>
+</div>

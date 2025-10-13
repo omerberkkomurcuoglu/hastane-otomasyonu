@@ -1,0 +1,90 @@
+<div class="card login-bg-img" *ngIf="control==1" >
+    <div class="card-header">
+      <h1>Hasta Girişi</h1>
+    </div> 
+    <div class="card-body">
+        
+        <div class="login-form">
+          <div class="login-change">
+            <div class="d-flex flex-row  justify-content-center">
+              <div class="p-2">
+                <h5>Register</h5>
+              </div>
+              <div class="p-2">
+                 <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckChecked" [checked]="switchInOrUp" (change)="toggleSwitchInOrUp()">
+                </div>
+              </div>
+              <div class="p-2">
+                <h5>Login</h5>
+              </div>        
+            </div>        
+          </div>
+          <form >
+              <div class="mb-3">
+                <label for="citizenshipNo" class="form-label">CitizenshipNo</label>
+                <input #citizenshipNo type="text" class="form-control">
+              
+              </div>
+              <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input #passWord type="password" class="form-control" >
+              </div>
+              <div class="mb-3">
+                  <a href="#" class="link-secondary">Sifremi Unuttum</a>
+                  <button  type="button"  class="btn btn-primary float-end" (click)="verify(citizenshipNo.value,passWord.value)" >Login</button>
+              </div>    
+            </form>
+          </div>  
+      </div>
+</div>
+
+<div class="card login-bg-img" *ngIf="control==2" >
+  <div class="card-header">
+    <h1>Doktor Girişi</h1>
+  </div> 
+  <div class="card-body">
+      <div class="login-form">      
+        <form >
+            <div class="mb-3">
+              <label for="citizenshipNo" class="form-label">CitizenshipNo</label>
+              <input #citizenshipNo type="text" class="form-control">
+            
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input #passWord type="password" class="form-control" >
+            </div>
+            <div class="mb-3">
+                <a href="#" class="link-secondary">Sifremi Unuttum</a>
+                <button  type="button"  class="btn btn-primary float-end" (click)="verify(citizenshipNo.value,passWord.value)" >Login</button>
+            </div>    
+          </form>
+        </div>  
+    </div>
+</div>
+
+<div class="card login-bg-img" *ngIf="control==3"  >
+  <div class="card-header">
+    <h1>Personel Girişi</h1>
+  </div> 
+  <div class="card-body">
+      <div class="login-form">      
+        <form >
+            <div class="mb-3">
+              <label for="citizenshipNo" class="form-label">CitizenshipNo</label>
+              <input #citizenshipNo type="text" class="form-control">
+            
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input #passWord type="password" class="form-control" >
+            </div>
+            <div class="mb-3">
+                <a href="#" class="link-secondary">Sifremi Unuttum</a>
+                <button  type="button"  class="btn btn-primary float-end" (click)="verify(citizenshipNo.value,passWord.value)" >Login</button>
+            </div>    
+          </form>
+        </div>  
+    </div>
+</div>

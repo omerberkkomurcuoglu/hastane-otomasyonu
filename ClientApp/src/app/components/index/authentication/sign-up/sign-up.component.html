@@ -1,0 +1,67 @@
+<div class="card login-bg-img">
+  <div class="card-body">
+    <h1>Hasta Kayıt</h1>
+    <div class="login-change">
+      <div class="d-flex flex-row justify-content-center">
+        <div class="p-2">
+          <h5>Register</h5>
+        </div>
+        <div class="p-2">
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckChecked" [checked]="switchInOrUp" (change)="toggleSwitchInOrUp()">
+          </div>
+        </div>
+        <div class="p-2">
+          <h5>Login</h5>
+        </div>
+      </div>
+
+      <form>
+        <div class="row">
+          <div class="col">
+            <label for="FirstName" class="form-label">Name</label>
+            <input #firstName type="text" class="form-control">
+          </div>
+          <div class="col">
+            <label for="LastName" class="form-label">Surname</label>
+            <input #lastName type="text" class="form-control">
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="DateOfBirth" class="form-label">DateOfBirth</label>
+          <input class="form-control" placeholder="yyyy-mm-dd" name="dp" [(ngModel)]="model" ngbDatepicker #d="ngbDatepicker"/>
+          <button class="btn btn-outline-secondary bi bi-calendar3" (click)="d.toggle()" type="button"></button>
+        </div>
+
+        <div class="mb-3">
+          <label for="Gender" class="form-label">Gender</label>
+          <select #gender id="Gender" class="form-select">
+            <option  selected value="">Cinsiyet Sec</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+        
+        <div class="mb-3">
+          <label for="ContactNumber" class="form-label">Contact Number</label>
+          <input #contactNumber type="text" class="form-control">
+        </div>
+        <div class="mb-3">
+          <label for="CitizenshipNo" class="form-label">Citizenship No</label>
+          <input #citizenshipNo type="text" class="form-control">
+        </div>
+        <div class="mb-3">
+          <label for="Password" class="form-label">Password</label>
+          <input #passWord type="password" class="form-control">
+        </div>
+
+        <div class="mb-3">
+          <button type="button" class="btn btn-primary" (click)="addPatient(firstName.value, lastName.value, model, gender.value, contactNumber.value, citizenshipNo.value, passWord.value)">Register</button>
+        </div>
+      </form>
+
+      
+    </div>
+  </div>
+</div>

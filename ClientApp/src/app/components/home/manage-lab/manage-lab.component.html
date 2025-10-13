@@ -1,0 +1,78 @@
+<div *ngIf="control == 3"> 
+    <app-navbar></app-navbar>
+  <div class="container-fluid">
+    <div class="card mycard">
+      <div class="card-body">
+        <div class="row">
+          <div class="col">        
+            <table class="table styled-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Test</th>
+                        <th scope="col">Test Tipi</th>
+                        <th scope="col">Test Details </th>
+                        <th scope="col"></th>
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let test of bloodtest_list; index as i" >
+                    <tr >                            
+                        <td>{{test.test_id}}</td>
+                        <td>{{test.test_type}}</td>
+                        <td>{{test.test_details}}</td>
+                                                                                                                 
+                        <td>                                   
+                            <button  class="btn btn-primary ms-2" (click)="showModal(test)" >Başlat</button>
+                        </td>
+                    </tr>
+                    </ng-container>    
+                </tbody>
+  
+            </table>
+            <div *ngIf="isModalVisible" class="modal-overlay">
+              <div class="modal-card ">
+                <div class="modal-header">
+                  <button class="close-btn mb-3 float-end" (click)="hideModal()">X</button>   
+                </div>
+                <div class="modal-body">
+                  <div class="card">
+                    <div class="card-body">
+                      <div class="row">
+                        <div *ngIf="testlist">
+                            <div class="row" *ngFor="let t of testlist; let i = index">
+                              <div class="col-3">
+                                {{ t }}
+                              </div>
+                              <div class="col-7">
+                                
+                                <input type="number" [(ngModel)]="values[i]" placeholder="Deger">
+                              </div>
+                            </div>
+                            
+                          </div>
+                       </div>                        
+                    </div>                             
+                 </div>
+                </div>
+                  
+                 <button class="btn btn-primary my-2 float-end" (click)="submit()">Kaydet</button>
+               </div> 
+            </div>
+  
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+  <app-footer></app-footer>
+</div>

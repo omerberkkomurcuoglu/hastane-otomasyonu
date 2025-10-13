@@ -1,0 +1,90 @@
+<app-navbar></app-navbar>
+<div class="d-flex w-70">
+    <div class="flex-shrink-0" style="flex-basis: 19.3%;">
+    <app-sidebar></app-sidebar>
+    </div>
+
+    <div class="flex-grow-1 px-3" >
+        <div class="container-fluid">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-3">
+                            <div class="sidebar ">
+                                <ul>
+                                  <li (click)="selectOption('doctors')">Doctors</li>
+                                  <li (click)="selectOption('appointments')">Appointments</li>
+                                  <li (click)="selectOption('patients')">Patients</li>
+                                  <li (click)="selectOption('staff')">Staff</li>
+                                </ul>
+                              </div>
+                        </div>
+                        <div class="col">
+                            <div class="content" *ngIf="data">
+                                <div *ngIf="selectedOption === 'doctors' ">
+                                  <h3>Doctors</h3>
+                                  <table>
+                                    <tr>
+                                      <th>Department</th>
+                                      <th>Total Doctors</th>
+                                    </tr>
+                                    <tr *ngFor="let d of data.doctors">
+                                      <td>{{ d.departmentName }}</td>
+                                      <td>{{ d.totalDoctors }}</td>
+                                    </tr>
+                                  </table>
+                                </div>
+                            
+                                <div *ngIf="selectedOption === 'appointments'">
+                                  <h3>Appointments</h3>
+                                  <table>
+                                    <tr>
+                                      <th>Date</th>
+                                      <th>Total Appointments</th>
+                                    </tr>
+                                    <tr *ngFor="let d of data.appointments">
+                                      <td>{{ d.appointmentDate.slice(0,10) }}</td>
+                                      <td>{{ d.totalAppointments }}</td>
+                                    </tr>
+                                  </table>
+                                </div>
+                            
+                                <div *ngIf="selectedOption === 'patients'">
+                                  <h3>Patients</h3>
+                                  <p>Average Age: {{ data.patients.averageAge }}</p>
+                                  <p>Female Patients: {{ data.patients.femalePatients }}</p>
+                                  <p>Male Patients: {{ data.patients.malePatients }}</p>
+                                  <p>Total Patients: {{ data.patients.totalPatients }}</p>
+                                </div>
+                            
+                                <div *ngIf="selectedOption === 'staff'">
+                                  <h3>Staff</h3>
+                                  <table>
+                                    <tr>
+                                      <th>Role</th>
+                                      <th>Total Count</th>
+                                    </tr>
+                                    <tr *ngFor="let d of data.staff">
+                                      <td>{{ d.role }}</td>
+                                      <td>{{ d.totalCount }}</td>
+                                    </tr>
+                                  </table>
+                                </div>
+                              </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            
+          </div>
+          
+        
+    
+    </div>
+</div>
+
+<app-footer></app-footer>
+
+  
+  

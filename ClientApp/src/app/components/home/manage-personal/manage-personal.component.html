@@ -1,0 +1,133 @@
+<app-navbar></app-navbar>
+<div class="d-flex w-70">
+    <div class="flex-shrink-0" style="flex-basis: 19.3%;">
+    <app-sidebar></app-sidebar>
+    </div>
+
+    <div class="flex-grow-1 px-3">
+        <div class="card" *ngIf="personel_list">
+            <div class="card-header text-center">
+              <h2>Kayıtlı Laboratuvar Personel  Bilgileri</h2>
+              <button class="btn btn-success my-1" (click)="control = true" *ngIf="!control">Yeni Personel Ekle</button>
+            </div>
+            <div class="card-body" style="max-height: 387px; overflow-y: auto;">
+              <table class="table table-striped table-bordered">
+                <thead class="table-light text-center">
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">First</th>
+                    <th scope="col">Last</th>
+                    <th scope="col">Age</th>
+                    <th scope="col">Gender</th>
+                    <th scope="col">Date of Birth</th>
+                    <th scope="col">Citizenship No</th>
+                    <th scope="col">Yetki</th>
+                    <th scope="col">Contact Number</th>
+
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngIf="control">
+                    <th scope="row">{{ 0 }}</th>
+                    <td>
+                      <input type="text" #firstName class="form-control" placeholder="First Name" />
+                    </td>
+                    <td>
+                      <input type="text" #lastName class="form-control" placeholder="Last Name" />
+                    </td>
+                    <td>Age</td>
+                    <td>
+                      <select #gender class="form-control">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                      </select>
+                    </td>
+                    <td>
+                      <input type="date" #date class="form-control" />
+                    </td>
+                    <td>
+                      <input type="text" #citizenshipNo class="form-control" placeholder="Citizenship No" />
+                    </td>
+                    <td>
+                      <select #department class="form-control">
+                        <option value="">Select Department</option>
+                        <option value="Blood Test">Blood Test</option>
+                        <option value="Radiological test">Radiological test</option>
+                        <option value="Urine Test">Urine Test</option>
+                      </select> 
+                    </td>
+                    <td>
+                      <input type="text" #contactnumber class="form-control" placeholder="Contact Number" />
+                    </td>
+                    <td>
+                      <input type="password" #password class="form-control" placeholder="Password" />
+                    </td>
+                    <td>
+                      <button class="btn btn-success m-1" 
+                        (click)="addAdmin(firstName.value, lastName.value, gender.value, date.value, citizenshipNo.value, department.value, contactnumber.value, password.value)">
+                        Add
+                      </button>
+                      <button class="btn btn-secondary btn-sm " (click)="control = false">İptal</button>
+                    </td>
+                  </tr>   
+                  <tr *ngFor="let admin of personel_list; let i = index;">
+                    <th scope="row">{{ i + 1 }}</th>
+                    
+                    <td *ngIf="!isEditMode || selectedId !== admin.id">{{ admin.firstName }}</td>
+                    <td *ngIf="isEditMode && selectedId === admin.id">
+                      <input type="text" [(ngModel)]="admin.firstName" class="form-control" />
+                    </td>
+                    <td *ngIf="!isEditMode || selectedId !== admin.id">{{ admin.lastName }}</td>
+                    <td *ngIf="isEditMode && selectedId === admin.id">
+                      <input type="text" [(ngModel)]="admin.lastName" class="form-control" />
+                    </td>
+                    <td>{{admin.age}}</td>
+                    
+                    <td *ngIf="!isEditMode || selectedId !== admin.id">{{ admin.gender }}</td>
+                    <td *ngIf="isEditMode && selectedId === admin.id">
+                        <select [(ngModel)]="admin.gender" class="form-control">
+                        <option [value]="admin.gender" selected>{{admin.gender}}</option>
+                          <option value="Male" [selected]="admin.gender === 'Male'">Male</option>
+                          <option value="Female" [selected]="admin.gender === 'Female'">Female</option>
+                          <option value="Other" [selected]="admin.gender === 'Other'">Other</option>
+                        </select>
+                      </td>
+                    <td *ngIf="!isEditMode || selectedId !== admin.id">{{ admin.dateOfBirth.slice(0, 10) }}</td>
+                    <td *ngIf="isEditMode && selectedId === admin.id">
+                        <input type="date" [(ngModel)]="admin.dateOfBirth" class="form-control" />
+                    </td>
+
+                    <td >{{ admin.citizenshipNo}}</td>
+                    <td >{{ admin.department_name}}</td>
+                    <td *ngIf="!isEditMode || selectedId !== admin.id">{{ admin.contactNumber }}</td>
+                    <td *ngIf="isEditMode && selectedId === admin.id">
+                      <input type="text" [(ngModel)]="admin.contactNumber" class="form-control" />
+                    </td>
+                     <td *ngIf="control"></td>
+                    <td class="text-center">
+                      <div *ngIf="!isEditMode || selectedId !== admin.id">
+                        <button class="btn btn-primary btn-sm m-1" (click)="toggleEditMode(admin.id)">Güncelle</button>
+                        <button class="btn btn-danger btn-sm" >Sil</button>
+                      </div>
+                      <div *ngIf="isEditMode && selectedId === admin.id" class="">
+                        <button class="btn btn-success btn-sm m-1" (click)="savePatient()">Kaydet</button>
+                        <button class="btn btn-secondary btn-sm " (click)="cancelEdit()">İptal</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          
+    
+    </div>
+</div>
+
+<app-footer></app-footer>
+
+  
+  

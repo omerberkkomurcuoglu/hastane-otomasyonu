@@ -1,0 +1,40 @@
+<app-navbar></app-navbar>
+<div class="d-flex w-70">
+    <div class="flex-shrink-0" style="flex-basis: 19.3%;">
+    <app-sidebar></app-sidebar>
+    </div>
+    <div class="flex-grow-1 px-3 my-1">
+      <div class="card">
+        <div class="accordion m-2" id="accordionPanelsStayOpenExample">
+          <div class="accordion-item" *ngFor="let disease of diseases_list; let j = index">
+            <h2 class="accordion-header" id="heading{{j}}">
+              <button class="accordion-button" 
+                      type="button" 
+                      data-bs-toggle="collapse" 
+                      [attr.data-bs-target]="'#collapse' + j" 
+                      aria-expanded="false" 
+                      [attr.aria-controls]="'collapse' + j">
+              <div class="d-flex w-100 justify-content-between px-3">
+                <span>{{ disease.diseases_name }}</span>
+                <span class="text-end">{{ disease.report_date.slice(0,10) }}</span>                
+              </div>
+              </button>
+            </h2>
+            <div [id]="'collapse' + j" 
+                 class="accordion-collapse collapse" 
+                 [attr.aria-labelledby]="'heading' + j" 
+                 data-bs-parent="#accordionPanelsStayOpenExample">
+              <div class="accordion-body">
+                <strong>{{ disease.details }}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+
+<app-footer></app-footer>
+
+  
+  

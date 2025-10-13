@@ -1,0 +1,23 @@
+<app-navbar></app-navbar>
+<div class="d-flex">
+  <div class="flex-shrink-0" style="flex-basis: 19.3%;">
+      <app-sidebar ></app-sidebar>
+  </div>
+  <div class="flex-grow-1 px-3 ">
+    <div class="card my-1">
+        
+        <h4 class="mb-4 text-center my-2">Kullandığınız İlaçlar</h4>
+        <div class="list-group">
+            <div *ngFor="let medicine of Medicines" class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+                <h6 class="mb-1">{{ medicine.name }}</h6>
+                <small class="badge ">{{ medicine.duration}}</small>
+            </div>
+            <span class="badge  rounded-pill">{{ medicine.dosage }}</span>
+            </div>
+        </div>
+          
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

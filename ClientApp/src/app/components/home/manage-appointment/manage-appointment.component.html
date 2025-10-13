@@ -1,0 +1,109 @@
+<div *ngIf="control == 3">
+    <app-navbar></app-navbar>
+    <div class="container-fluid">
+        <div class="card card-content">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-3">
+                        <div class="row">
+                            <div class="card">
+                                <div class="card-body ">
+                                    <div class="mb-3">
+                                
+                                <!-- NgbDatepicker ile tarih seçici -->
+                                        <input class="form-control" placeholder="yyyy-mm-dd" [(ngModel)]="model" (ngModelChange)="onDateSelect()" ngbDatepicker #d="ngbDatepicker" />
+            
+                                <!-- Takma buton -->
+                                        <button class="btn btn-outline-secondary bi bi-calendar3 my-1 " (click)="d.toggle()" type="button"></button>
+                                
+                                    </div>
+                                <button class="btn bg-color float-end" (click)="getAppointmentsBySecretaryId()">Sorgula</button>
+                                
+                                
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="card">
+                                <div class="card-body">              
+                                    <ng-container *ngFor="let doctor of doctorsummary">
+                                        <ul class="list-group my-3"> 
+                                            <li class="list-group-item" [class.bg-color]="select == doctor.doctor_id"
+                                            (click)="selectDoctorByID(doctor.doctor_id)">
+                                              
+                                                {{ doctor.doctor_name }} {{ doctor.doctor_lastname }}                                    
+                                            </li>
+                                        </ul>
+                                    </ng-container>
+                                                   
+                                </div>
+                            </div>
+                        </div>        
+                    
+                   </div>
+                    <div class="col ">
+                        <div class="card ">
+                            <div class="card-body">
+                                <table class="table table-secondary" >
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">#</th>
+                                            <th scope="col">First</th>
+                                            <th scope="col">Last</th>
+                                            <th scope="col">Doctor</th>
+                                            <th scope="col">Doctor Last</th>
+                                            <th scope="col">Time</th>
+                                            <th scope="col"> </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <ng-container *ngFor="let examinationstatus of examinationstatuslist; index as i">
+                                        <tr *ngIf="examinationstatus && examinationstatus.status==1 && (selectDoctor == examinationstatus.doctor_name && selectDoctorLast == examinationstatus.doctor_lastname)">
+                                            <th scope="row">0</th>
+                                            <td>{{examinationstatus.patient_name}}</td>
+                                            <td>{{examinationstatus.patient_lastname}}</td>
+                                            <td>{{examinationstatus.doctor_name}}</td>
+                                            <td>{{examinationstatus.doctor_lastname}}</td>
+                                            <td>{{ examinationstatus.time }}</td>                                                               
+                                            <td>                                   
+                                                <button  class="btn btn-danger ms-2" (click)="endExamination(examinationstatus.examination_id,i)">Muayeneyi Bitir</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+
+                                        
+                                        </ng-container>  
+                                        
+                                        
+                                         <ng-container *ngFor="let appointment of appointments; let i = index">
+                                            
+                                            <tr *ngIf="appointment.doctor_no == select ">
+                                              <th  scope="row">{{ i + 1 }}</th>
+                                              <td>{{ appointment.patient_name }}</td>
+                                              <td>{{ appointment.patient_lastname }}</td>
+                                              <td>{{ appointment.doctor_name }}</td>
+                                              <td>{{ appointment.doctor_lastname }}</td>
+                                              <td>{{ appointment.time }}</td>
+                                              <td>
+                                                <button  class="btn bg-color" (click)="startExamination(appointment.appointment_no)">Muayeneyi Başlat</button>       
+                                              </td>
+                                            </tr>
+                                          </ng-container>
+                                          
+                                        
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>            
+                    </div>
+                </div>
+            </div>
+            
+            
+        </div>
+    </div>
+    
+        
+    
+    <app-footer></app-footer>
+</div>

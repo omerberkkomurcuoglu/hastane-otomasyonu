@@ -1,0 +1,82 @@
+ /* Modal overlay to cover the entire screen */
+ .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Dark background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* To make sure the modal is on top */
+  }
+  
+  /* Modal content styling */
+  .modal-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+    width: 100%;
+    
+  }
+  /* Genel Stiller */
+.container-fluid {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.mycard {
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  height: 49vh;
+  overflow-y: auto;
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.btn {
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.row {
+  margin-bottom: 10px;
+}
+
+.row .col-3,
+.row .col-7 {
+  padding-right: 10px;
+  padding-left: 10px;
+}
+
+
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.styled-table th, .styled-table td {
+  padding: 10px;
+  text-align: left;
+  background-color:#d9e1eb;
+  
+}
+
+
+
+.btn-primary {
+  background: #003479;
+  border: none;
+}
+
+.btn-primary:hover {
+  background: #0056b3;
+}

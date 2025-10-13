@@ -1,0 +1,305 @@
+<div *ngIf="control == 1">
+  <app-navbar></app-navbar>
+  <div class="container-fluid my-2">
+    <div class="card">
+      <div class="row g-3">
+      
+        <div class="col-md-4 ">
+          <div class="card shadow-sm">
+            <div class="card-body text-center">
+              <div class="profile-img mb-3">
+                <img src="/assets/images/person.png" class="img-fluid rounded-circle" alt="Profile Image" style="width: 150px; height: 150px; object-fit: cover;">
+              </div>
+              <div class="file btn btn-lg btn-primary">
+                Change Photo
+                <input type="file" name="file" class="d-none" />
+              </div>
+            </div>
+          </div>
+        </div>
+    
+        <!-- Profile Details Section -->
+        <div class="col-md-8 ">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h5 class="mb-4">{{patient?.firstName}} {{patient?.lastName}} ({{patient?.age}} yaş)</h5>
+              
+              <div *ngIf="patient">
+                <div class="row mb-3">
+                  <div class="col-sm-3">
+                    <p class="font-weight-bold">Full Name</p>
+                  </div>
+                  <div class="col-sm-9">
+                    <p class="text-muted">{{patient.firstName}} {{patient.lastName}}</p>
+                  </div>
+                </div>
+                
+                <hr>
+    
+                <div class="row mb-3">
+                  <div class="col-sm-3">
+                    <p class="font-weight-bold">Date of Birth</p>
+                  </div>
+                  <div class="col-sm-9">
+                    <p class="text-muted">{{patient.dateOfBirth.slice(0, 10)}}</p>
+                  </div>
+                </div>
+                
+                <hr>
+    
+                <div class="row mb-3">
+                  <div class="col-sm-3">
+                    <p class="font-weight-bold">Phone</p>
+                  </div>
+                  <div class="col-sm-9">
+                    <p class="text-muted">{{patient.contactNumber}}</p>
+                  </div>
+                </div>
+                
+                <hr>
+    
+                <div class="row mb-3">
+                  <div class="col-sm-3">
+                    <p class="font-weight-bold">Gender</p>
+                  </div>
+                  <div class="col-sm-9">
+                    <p class="text-muted">{{patient.gender}}</p>
+                  </div>
+                </div>
+    
+                <hr>
+    
+                <div class="row mb-3">
+                  <div class="col-sm-3">
+                    <p class="font-weight-bold">Citizenship No</p>
+                  </div>
+                  <div class="col-sm-9">
+                    <p class="text-muted">{{patient.citizenshipNo}}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+  <app-footer></app-footer>
+</div>
+
+
+
+
+  <div *ngIf="control == 2">
+    <app-navbar></app-navbar>
+    <div class="container-fluid my-2">
+      <div class="card">
+        <div class="row g-3">
+        
+          <div class="col-md-4 ">
+            <div class="card shadow-sm">
+              <div class="card-body text-center">
+                <div class="profile-img mb-3">
+                  <img src="/assets/images/person.png" class="img-fluid rounded-circle" alt="Profile Image" style="width: 150px; height: 150px; object-fit: cover;">
+                </div>
+                <div class="file btn btn-lg btn-primary">
+                  Change Photo
+                  <input type="file" name="file" class="d-none" />
+                </div>
+              </div>
+            </div>
+          </div>
+      
+          <!-- Profile Details Section -->
+          <div class="col-md-8 ">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h5 class="mb-4">{{doctor?.firstName}} {{doctor?.lastName}} ({{doctor?.age}} yaş)</h5>
+                
+                <div *ngIf="doctor">
+                  <div class="row mb-3">
+                    <div class="col-sm-3">
+                      <p class="font-weight-bold">Full Name</p>
+                    </div>
+                    <div class="col-sm-9">
+                      <p class="text-muted">{{doctor.firstName}} {{doctor.lastName}}</p>
+                    </div>
+                  </div>
+                  
+                  <hr>
+      
+                  <div class="row mb-3">
+                    <div class="col-sm-3">
+                      <p class="font-weight-bold">Date of Birth</p>
+                    </div>
+                    <div class="col-sm-9">
+                      <p class="text-muted">{{doctor.dateOfBirth.slice(0, 10)}}</p>
+                    </div>
+                  </div>
+                  
+                  <hr>
+      
+                  <div class="row mb-3">
+                    <div class="col-sm-3">
+                      <p class="font-weight-bold">Phone</p>
+                    </div>
+                    <div class="col-sm-9">
+                      <p class="text-muted">{{doctor.contactNumber}}</p>
+                    </div>
+                  </div>
+                  
+                  <hr>
+      
+                  <div class="row mb-3">
+                    <div class="col-sm-3">
+                      <p class="font-weight-bold">Gender</p>
+                    </div>
+                    <div class="col-sm-9">
+                      <p class="text-muted">{{doctor.gender}}</p>
+                    </div>
+                  </div>
+      
+                  <hr>
+      
+                  <div class="row mb-3">
+                    <div class="col-sm-3">
+                      <p class="font-weight-bold">Citizenship No</p>
+                    </div>
+                    <div class="col-sm-9">
+                      <p class="text-muted">{{doctor.citizenshipNo}}</p>
+                    </div>
+                  </div>
+
+                  <hr>
+                  <div class="row mb-3">
+                    <div class="col-sm-3">
+                      <p class="font-weight-bold">Departmen İsmi</p>
+                    </div>
+                    <div class="col-sm-9">
+                      <p class="text-muted">{{doctor.department_name}}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+      
+    
+    <app-footer></app-footer>
+  </div>
+  
+  <div *ngIf="control == 3">
+    <app-navbar></app-navbar>
+    <div class="container-fluid my-2">
+      <div class="card">
+        <div class="row g-3">
+        
+          <div class="col-md-4 ">
+            <div class="card shadow-sm">
+              <div class="card-body text-center">
+                <div class="profile-img mb-3">
+                  <img src="/assets/images/person.png" class="img-fluid rounded-circle" alt="Profile Image" style="width: 150px; height: 150px; object-fit: cover;">
+                </div>
+                <div class="file btn btn-lg btn-primary">
+                  Change Photo
+                  <input type="file" name="file" class="d-none" />
+                </div>
+              </div>
+            </div>
+          </div>
+      
+          <!-- Profile Details Section -->
+          <div class="col-md-8 ">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h5 class="mb-4">{{personal?.firstName}} {{personal?.lastName}} ({{personal?.age}} yaş)</h5>
+                
+                <div *ngIf="personal">
+                  <div class="row mb-3">
+                    <div class="col-sm-3">
+                      <p class="font-weight-bold">Full Name</p>
+                    </div>
+                    <div class="col-sm-9">
+                      <p class="text-muted">{{personal.firstName}} {{personal.lastName}}</p>
+                    </div>
+                  </div>
+                  
+                  <hr>
+      
+                  <div class="row mb-3">
+                    <div class="col-sm-3">
+                      <p class="font-weight-bold">Date of Birth</p>
+                    </div>
+                    <div class="col-sm-9">
+                      <p class="text-muted">{{personal.dateOfBirth.slice(0, 10)}}</p>
+                    </div>
+                  </div>
+                  
+                  <hr>
+      
+                  <div class="row mb-3">
+                    <div class="col-sm-3">
+                      <p class="font-weight-bold">Phone</p>
+                    </div>
+                    <div class="col-sm-9">
+                      <p class="text-muted">{{personal.contactNumber}}</p>
+                    </div>
+                  </div>
+                  
+                  <hr>
+      
+                  <div class="row mb-3">
+                    <div class="col-sm-3">
+                      <p class="font-weight-bold">Gender</p>
+                    </div>
+                    <div class="col-sm-9">
+                      <p class="text-muted">{{personal.gender}}</p>
+                    </div>
+                  </div>
+      
+                  <hr>
+      
+                  <div class="row mb-3">
+                    <div class="col-sm-3">
+                      <p class="font-weight-bold">Citizenship No</p>
+                    </div>
+                    <div class="col-sm-9">
+                      <p class="text-muted">{{personal.citizenshipNo}}</p>
+                    </div>
+                  </div>
+                  <hr>
+      
+                  <div class="row mb-3">
+                    <div class="col-sm-3">
+                      <p class="font-weight-bold">Department</p>
+                    </div>
+                    <div class="col-sm-9">
+                      <p class="text-muted">{{personal.department}}</p>
+                    </div>
+                  </div>
+
+                  <div class="row mb-3">
+                    <div class="col-sm-3">
+                      <p class="font-weight-bold">Department İsmi</p>
+                    </div>
+                    <div class="col-sm-9">
+                      <p class="text-muted">{{personal.department_name}}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  
+     
+    <app-footer></app-footer>
+  </div>

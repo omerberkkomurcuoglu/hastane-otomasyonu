@@ -1,0 +1,13 @@
+<div class="login-content">
+        <div class="row g-0">
+            <div *ngFor="let section of [1, 2, 3]; let i = index" class="col-12 col-sm-6 col-md-4">
+                <div *ngIf="control != section">
+                        <app-banner-cover  [section]="section"  (sectionClicked)="toggleControl(section)"></app-banner-cover>
+                    
+                </div>
+                <div *ngIf="control == section">
+                    <app-authentication></app-authentication>
+                </div>
+            </div>
+        </div>
+</div>

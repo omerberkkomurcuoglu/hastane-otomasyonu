@@ -1,0 +1,20 @@
+.custom-card {
+    width: 100%;
+    max-width: 300px;
+    height: 600px;
+    background-color: #b6c2c9;
+    border-radius: 30px;
+    box-shadow: 32px 21px 36px 0px rgb(75, 95, 116);
+    border: 12px solid #b6c2c9;
+    box-shadow: rgb(114, 114, 114) 0px 0px 0px 1px inset; /* İç gölge */
+   
+}
+.custom-card:hover{
+    transform: scale(1.05);
+    cursor: pointer;
+}
+.icon{
+    width: 50%;
+    margin-top: 30px;
+    opacity: 0.8;
+}

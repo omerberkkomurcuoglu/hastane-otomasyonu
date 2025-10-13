@@ -1,0 +1,37 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <div class="row w-100 ">
+            <div class="col-3">
+                <div class="d-flex justify-content-start align-items-center">  
+                    <a href="/home" class="navbar-brand">
+                        <img src="/assets/images/logo1.png" alt="Logo" class="img-logo">
+                    </a>
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a href="/link1" class="nav-link">Link 1</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/link2" class="nav-link">Link 2</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/link3" class="nav-link">Link 3</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-9">
+                <div class="d-flex justify-content-end ">
+                <a href="#" class="navbar-brand icons" [routerLink]="['/home/profile']">
+                    <i class="bi bi-person-fill icon"></i>                                     
+                </a>
+                <a href="#" class="navbar-brand icons">                  
+                    <i class="bi bi-bell-fill icon"></i>                  
+                </a>
+                <a  class="navbar-brand icons" (click)="logout()" >                  
+                    <i class="bi bi-box-arrow-left icon"></i>                                       
+                </a>
+                </div>
+            </div>
+        </div>        
+    </div>
+</nav>

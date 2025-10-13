@@ -1,0 +1,41 @@
+<app-navbar></app-navbar>
+<div class="d-flex w-100">
+  <div class="flex-shrink-0" style="flex-basis: 19.3%;">
+    <app-sidebar></app-sidebar>
+  </div>
+  <div class="flex-grow-1 my-1 px-3">
+    <div class="card mycard">
+      <div class="card-header">
+        <h4 class="text-center">Randevular</h4>
+      </div>
+      <div class="card-body">
+        <div class="row" *ngFor="let appointment of appointment_list; let i = index">
+            <div class="card mb-3" [ngClass]="{'bg-danger': appointment.log_date !== ''}">
+              
+              <div class="card-header">
+                <span>{{ appointment.date.slice(0, 10) }} - {{ appointment.time.slice(0, 5) }}</span>
+              </div>
+              
+              <div class="card-body">
+                <div class="row">
+                    <div class="col-9">
+                        <span>{{ appointment.doctor_name }} - {{ appointment.doctor_lastname }} -- {{ appointment.department }}</span>
+                    </div>
+                    <div class="col-3 float-end">
+                        <div *ngIf="appointment.log_date =='' " class="text-center">
+                            <button class="btn btn-danger" (click)="deleteAppointmentById(appointment.appointment_no)">Randevu İptal</button>
+                        </div>
+                    </div>
+                    
+                </div>
+              </div>              
+                       
+            </div>
+          </div>
+          
+      </div>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>
+

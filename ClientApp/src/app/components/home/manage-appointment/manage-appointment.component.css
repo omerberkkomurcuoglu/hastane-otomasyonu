@@ -1,0 +1,139 @@
+.list-group-item:hover{
+cursor: pointer;
+}
+.bg-danger {
+  background-color: red !important;
+}
+/* Genel stil */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f8f9fa;
+  margin: 0;
+  padding: 0;
+}
+
+.container-fluid {
+  padding: 20px;
+}
+
+/* Kartlar */
+.card {
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.card1 {
+  background-color: #ffffff;
+}
+
+.card-body {
+  padding: 20px;
+}
+
+/* Tarih Seçici */
+input.form-control {
+  border-radius: 5px;
+  border: 1px solid #ced4da;
+}
+
+button.btn {
+  border-radius: 5px;
+}
+
+button.btn-outline-secondary {
+  border-color: #6c757d;
+  color: #6c757d;
+}
+
+button.btn-outline-secondary:hover {
+  background-color: #6c757d;
+  color: white;
+}
+
+button.btn-primary {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+button.btn-primary:hover {
+  background-color: #0056b3;
+  border-color: #004085;
+}
+
+button.btn-danger {
+  background-color: #dc3545;
+  border-color: #dc3545;
+}
+
+button.btn-danger:hover {
+  background-color: #a71d2a;
+  border-color: #891924;
+}
+
+/* Doktor Listesi */
+.list-group {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+
+.list-group-item {
+  cursor: pointer;
+  transition: background-color 0.3s;
+  border-radius: 5px;
+  padding: 10px;
+}
+
+.list-group-item:hover {
+  background-color: #e9ecef;
+}
+
+.list-group-item.bg-primary {
+  background-color: #003479 !important;
+  color: white;
+}
+.bg-color{
+  background-color: #003479 ;
+  color: white;
+}
+/* Tablo */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  
+}
+
+table th, table td {
+  text-align: left;
+  padding: 10px;
+}
+
+table thead th {
+  background-color: #355474;
+  color: white;
+}
+
+table tbody tr:nth-child(odd) {
+  background-color: #f2f2f2;
+}
+
+table tbody tr:nth-child(even) {
+  background-color: #ffffff;
+}
+
+/* Mobil Cihazlar */
+@media (max-width: 768px) {
+  .col-3 {
+      width: 100%;
+      margin-bottom: 20px;
+  }
+
+  .col {
+      width: 100%;
+  }
+}
+.card-content{
+  height: 55vh;
+  overflow-y: auto;
+}

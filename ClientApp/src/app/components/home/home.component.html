@@ -1,0 +1,280 @@
+<div *ngIf="control == 1">
+  <app-navbar></app-navbar>
+  <div class="d-flex">
+    <div class="flex-shrink-0" style="flex-basis: 19.3%;">
+        <app-sidebar ></app-sidebar>
+    </div>
+
+    <div class="flex-grow-1 px-3 ">
+        <div class="row my-1 ">
+            <div class="col-lg-9 col-md-12">
+                <div id="carouselExampleCaptions" class="carousel slide">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="/assets/images/doctorr1.jpg" class="d-block w-100" alt="...">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h5>First slide label</h5>
+                                <p>Some representative placeholder content for the first slide.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="/assets/images/doctorr.jpg" class="d-block w-100" alt="...">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h5>Second slide label</h5>
+                                <p>Some representative placeholder content for the second slide.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="/assets/images/doctor_patient.jpg" class="d-block w-100" alt="...">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h5>Third slide label</h5>
+                                <p>Some representative placeholder content for the third slide.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-12">
+                <div class="card activeCard">
+                    <div class="card-header">
+                        <h4 class="text-center" style="color: #003479;">Aktif Randevular</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row" *ngFor="let appointment of appointment_list; let i = index">
+                            <div *ngIf="i < 5 && appointment.log_date == ''">
+                                <div class="card mycard mb-3">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-3">
+                                                <div class="circle">
+                                                    <span>{{appointment.date.slice(0, 1)}}</span>
+                                                    <div *ngIf="appointment.date.slice(2, 3) === '.'; else otherFormat">
+                                                        <span>{{ getMonth(appointment.date.slice(3, 5)) }}</span>
+                                                    </div>
+
+                                                    <ng-template #otherFormat>
+                                                        <span>{{ getMonth(appointment.date.slice(2, 4)) }}</span>
+                                                    </ng-template>
+
+                                                    <span>{{appointment.time.slice(0, 5)}}</span>
+                                                </div>
+                                            </div>
+                                            <div class="col">
+                                                <div class="content">
+                                                    <span class="doctor-name">{{ appointment.doctor_name }} {{ appointment.doctor_lastname }}</span>
+                                                    <span class="department">{{ appointment.department }}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+  </div>
+  
+  <app-footer></app-footer>
+</div>
+
+
+
+
+  <div *ngIf="control == 2">
+    <app-navbar></app-navbar>
+    <div class="d-flex">
+      <div class="flex-shrink-0" style="flex-basis: 19.3%;">
+          <app-sidebar ></app-sidebar>
+      </div>
+  
+      <div class="flex-grow-1 px-3 ">
+          <div class="row my-1 ">
+            <div class="col-lg-9 col-md-12">
+                  <div id="carouselExampleCaptions" class="carousel slide">
+                      <div class="carousel-indicators">
+                          <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                          <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                          <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                      </div>
+                      <div class="carousel-inner">
+                          <div class="carousel-item active">
+                              <img src="/assets/images/doctorr1.jpg" class="d-block w-100" alt="...">
+                              <div class="carousel-caption d-none d-md-block">
+                                  <h5>First slide label</h5>
+                                  <p>Some representative placeholder content for the first slide.</p>
+                              </div>
+                          </div>
+                          <div class="carousel-item">
+                              <img src="/assets/images/doctorr.jpg" class="d-block w-100" alt="...">
+                              <div class="carousel-caption d-none d-md-block">
+                                  <h5>Second slide label</h5>
+                                  <p>Some representative placeholder content for the second slide.</p>
+                              </div>
+                          </div>
+                          <div class="carousel-item">
+                              <img src="/assets/images/doctor_patient.jpg" class="d-block w-100" alt="...">
+                              <div class="carousel-caption d-none d-md-block">
+                                  <h5>Third slide label</h5>
+                                  <p>Some representative placeholder content for the third slide.</p>
+                              </div>
+                          </div>
+                      </div>
+                      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+                          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                          <span class="visually-hidden">Previous</span>
+                      </button>
+                      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+                          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                          <span class="visually-hidden">Next</span>
+                      </button>
+                  </div>
+            </div>
+            <div class="col-lg-3 col-md-12">
+              <div class="card activeCard">
+                  <div class="card-header">
+                        <h4 class="text-center" style="color: #003479;">Hastane Duyuruları</h4>
+                  </div>
+                  <div class="card-body" style="overflow-y: scroll;">
+                      <div class="announcement-container">
+                        <div class="announcement-item">
+                          <div class="announcement-title">Covid-19 Aşı Randevuları Başladı</div>
+                          <div class="announcement-date">Tarih: 02 Ocak 2025</div>
+                          <div class="announcement-content">
+                            Hastanemizde Covid-19 aşısı için randevu alabilirsiniz. Lütfen online randevu sistemimizi kullanarak kayıt olun.
+                          </div>
+                        </div>
+                    
+                        <div class="announcement-item">
+                          <div class="announcement-title">Kan Bağışı Kampanyası</div>
+                          <div class="announcement-date">Tarih: 15 Ocak 2025</div>
+                          <div class="announcement-content">
+                            15 Ocak 2025 tarihinde hastanemizde kan bağışı kampanyası düzenlenecektir. Kan bağışında bulunarak hayat kurtarabilirsiniz.
+                          </div>
+                        </div>
+                    
+                        <div class="announcement-item">
+                          <div class="announcement-title">Yeni Bölüm: Kardiyoloji</div>
+                          <div class="announcement-date">Tarih: 01 Şubat 2025</div>
+                          <div class="announcement-content">
+                            Hastanemizde Kardiyoloji bölümü hizmete girmiştir. Uzman doktorlarımızla sağlığınıza önem veriyoruz.
+                          </div>
+                        </div>
+                      </div>
+                  </div>
+              </div>
+            </div>
+              
+          </div>
+      </div>
+      
+    </div>
+    <app-footer></app-footer>
+  </div>
+  
+  <div *ngIf="control == 3">
+    <app-navbar></app-navbar>
+    <div class="d-flex">
+      <div class="flex-shrink-0" style="flex-basis: 19.3%;">
+          <app-sidebar ></app-sidebar>
+      </div>
+  
+      <div class="flex-grow-1 px-3 ">
+          <div class="row my-1 ">
+            <div class="col-lg-9 col-md-12">
+                  <div id="carouselExampleCaptions" class="carousel slide">
+                      <div class="carousel-indicators">
+                          <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                          <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                          <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                      </div>
+                      <div class="carousel-inner">
+                          <div class="carousel-item active">
+                              <img src="/assets/images/doctorr1.jpg" class="d-block w-100" alt="...">
+                              <div class="carousel-caption d-none d-md-block">
+                                  <h5>First slide label</h5>
+                                  <p>Some representative placeholder content for the first slide.</p>
+                              </div>
+                          </div>
+                          <div class="carousel-item">
+                              <img src="/assets/images/doctorr.jpg" class="d-block w-100" alt="...">
+                              <div class="carousel-caption d-none d-md-block">
+                                  <h5>Second slide label</h5>
+                                  <p>Some representative placeholder content for the second slide.</p>
+                              </div>
+                          </div>
+                          <div class="carousel-item">
+                              <img src="/assets/images/doctor_patient.jpg" class="d-block w-100" alt="...">
+                              <div class="carousel-caption d-none d-md-block">
+                                  <h5>Third slide label</h5>
+                                  <p>Some representative placeholder content for the third slide.</p>
+                              </div>
+                          </div>
+                      </div>
+                      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+                          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                          <span class="visually-hidden">Previous</span>
+                      </button>
+                      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+                          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                          <span class="visually-hidden">Next</span>
+                      </button>
+                  </div>
+            </div>
+            <div class="col-lg-3 col-md-12">
+              <div class="card activeCard">
+                  <div class="card-header">
+                        <h4 class="text-center" style="color: #003479;">Hastane Duyuruları</h4>
+                  </div>
+                  <div class="card-body" style="overflow-y: scroll;">
+                      <div class="announcement-container">
+                        <div class="announcement-item">
+                          <div class="announcement-title">Covid-19 Aşı Randevuları Başladı</div>
+                          <div class="announcement-date">Tarih: 02 Ocak 2025</div>
+                          <div class="announcement-content">
+                            Hastanemizde Covid-19 aşısı için randevu alabilirsiniz. Lütfen online randevu sistemimizi kullanarak kayıt olun.
+                          </div>
+                        </div>
+                    
+                        <div class="announcement-item">
+                          <div class="announcement-title">Kan Bağışı Kampanyası</div>
+                          <div class="announcement-date">Tarih: 15 Ocak 2025</div>
+                          <div class="announcement-content">
+                            15 Ocak 2025 tarihinde hastanemizde kan bağışı kampanyası düzenlenecektir. Kan bağışında bulunarak hayat kurtarabilirsiniz.
+                          </div>
+                        </div>
+                    
+                        <div class="announcement-item">
+                          <div class="announcement-title">Yeni Bölüm: Kardiyoloji</div>
+                          <div class="announcement-date">Tarih: 01 Şubat 2025</div>
+                          <div class="announcement-content">
+                            Hastanemizde Kardiyoloji bölümü hizmete girmiştir. Uzman doktorlarımızla sağlığınıza önem veriyoruz.
+                          </div>
+                        </div>
+                      </div>
+                  </div>
+              </div>
+            </div>
+              
+          </div>
+      </div>
+      
+    </div>
+    <app-footer></app-footer>
+  </div>

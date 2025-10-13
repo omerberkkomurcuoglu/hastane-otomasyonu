@@ -1,0 +1,85 @@
+.mycard {
+    height: 59vh;
+  }
+
+  .card-body {
+    max-height: calc(521px - 56px); /* Kartın başlık kısmının yüksekliğini çıkardık (56px gibi) */
+    overflow-y: auto; /* İçerik fazla olduğunda scroll ekler */
+  }
+
+  .mycard {
+    border: 1px solid #e3e3e3;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+    overflow: hidden;
+  }
+  
+  .mycard .card-header {
+    background-color: #003479;
+    color: #ffffff;
+    font-size: 1.5rem;
+    padding: 10px 15px;
+    border-bottom: 2px solid #003479;
+    text-align: center;
+  }
+  
+  .mycard .card-body {
+    padding: 15px;
+  }
+  
+  .card.mb-3 {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  
+  .card.mb-3:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  }
+  
+  .card-header {
+    font-size: 1rem;
+    background-color: #f8f9fa;
+    border-bottom: none;
+    color: #333;
+  }
+  
+  .card-body {
+    background-color: #ffffff;
+    padding: 15px;
+  }
+  
+  .card.bg-danger {
+    background-color: #f8d7da !important;
+    color: #191616;
+  }
+  
+  .card.bg-danger .card-header {
+    background-color: #e80d23 !important;
+    color: #e0d6d6;
+  }
+  
+  .btn-danger {
+    background-color: #d70b20;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    transition: background-color 0.3s;
+  }
+  
+  .btn-danger:hover {
+    background-color: #d10418;
+  }
+  
+  .text-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+  }
+  
+  

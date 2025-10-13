@@ -1,0 +1,16 @@
+.login-bg-img {
+    background-image: url('/assets/images/loginbg.jpg'); /* Kök dizin referansı ile */
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    margin:0 ;
+    opacity: 0.6;
+}
+.login-form{
+    margin: 0 65px;
+    margin-top: 30vh;
+}
+.ngb-dp-year {
+    display: block;
+    text-align: center;
+  }

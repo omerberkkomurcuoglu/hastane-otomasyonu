@@ -1,0 +1,10 @@
+.side-item i{
+    font-size: 2.1em;
+    color: #003479;
+}
+.side-item p{
+    font-size: 1em;
+}
+.side-item:hover{
+    cursor: pointer;
+}

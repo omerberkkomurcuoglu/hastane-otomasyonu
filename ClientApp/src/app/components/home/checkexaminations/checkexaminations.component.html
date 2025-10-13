@@ -1,0 +1,454 @@
+<app-navbar></app-navbar>
+    <div class="container-fluid">
+      <div class="card card-container position-relative" >
+        <div class="card-header">
+          <div class="row">
+            <div class="col-2 my-3">
+              <button class="btn sidebar-item" (click)="getExamByDoctorId()">Siradaki Muayeneyi Başlat</button>
+            </div>
+            <div class="col">
+                <div class="row" >                   
+                  <div class="col-md-4">
+                    <label for="validationCustom02" class="form-label">Departman</label>
+                    <input type="text" class="form-control" id="validationCustom02"  *ngIf="examInfo" value="{{examInfo.department_name}}" readonly>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="validationCustom03" class="form-label">Randevu Günü</label>
+                    <input type="text" class="form-control" id="validationCustom03"  *ngIf="examInfo"value="{{examInfo.date.slice(0, 10)}}" readonly>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="validationCustom04" class="form-label">Randevu Saati</label>
+                    <input type="text" class="form-control" id="validationCustom04"  *ngIf="examInfo" value="{{examInfo.time.slice(0, 5)}}" readonly>
+                  </div>
+                </div>
+            </div>
+          </div>            
+        </div>
+        <div class="card-body">
+          <div class="row my-1">
+            <div class="col-2">
+              <ul class="list-group sidebar my-1 "  *ngIf="examInfo">
+                <li class="list-group-item sidebar-item mb-3" [class.bg-sidebar]="select == 0" 
+                (click)="setActionList(0)">                  
+                  Hasta Bilgileri
+                </li>
+                <li class="list-group-item sidebar-item mb-3" [class.bg-sidebar]="select == 1"
+                (click)="setActionList(1)">                  
+                    Mevcut Hastalıkları
+                </li>
+                <li class="list-group-item sidebar-item mb-3" [class.bg-sidebar]="select == 2"
+                (click)="setActionList(2)">                  
+                  Kullandığı İlaçlar
+                </li>
+                <li class="list-group-item  sidebar-item mb-3"  [class.bg-sidebar]="select == 3"
+                (click)="setActionList(3)">                  
+                  Reçete Yaz
+                </li>
+                <li class="list-group-item sidebar-item mb-3" [class.bg-sidebar]="select == 4"
+                (click)="setActionList(4)">                  
+                  Kan testi
+                  </li>
+                  <li class="list-group-item sidebar-item mb-3" [class.bg-sidebar]="select == 5"
+                (click)="setActionList(5)">                  
+                  Kan test Sonucları
+                  </li>
+                  <li class="list-group-item sidebar-item mb-3" [class.bg-sidebar]="select == 6"
+                  (click)="setActionList(6)">                  
+                  Radyolojik Test
+                  </li>
+                  <li class="list-group-item sidebar-item " [class.bg-sidebar]="select == 7"
+                  (click)="setActionList(7)">                  
+                  Rapor Yaz 
+                  </li>
+
+              </ul>
+            </div>
+            <div class="col "  *ngIf="select==0 && patient_medicineList">
+              <div class="row my-1">
+                <div class="col-md-3">
+
+                  <label for="validationCustom01" class="form-label user-label">First name</label>
+                  <input type="text" class="form-control user-form" id="validationCustom01" *ngIf="examInfo" value="{{examInfo.patient_name}}" readonly>
+                </div>
+                <div class="col-md-3">
+                  <label for="validationCustom02" class="form-label user-label">Last name</label>
+                  <input type="text" class="form-control user-form" id="validationCustom02"  *ngIf="examInfo" value="{{examInfo.patient_lastname}}" readonly>
+                </div>
+                <div class="col-md-3">
+                  <label for="validationCustom03" class="form-label user-label">Citizenshipno</label>
+                  <input type="text" class="form-control user-form" id="validationCustom03"  *ngIf="examInfo"value="{{examInfo.citizenshipno}}" readonly>
+                </div>
+                <div class="col-md-3">
+                  <label for="validationCustom04" class="form-label user-label">Doğum Tarihi</label>
+                  <input type="text" class="form-control user-form" id="validationCustom04"  *ngIf="examInfo" value="{{examInfo.dateofbirth.slice(0, 10)}}" readonly>
+                </div>
+              </div>
+              <div class="row my-1">
+                <div class="col-md-3">
+                  <label for="validationCustom01" class="form-label user-label">Cinsiyet</label>
+                  <input type="text" class="form-control user-form" id="validationCustom01" *ngIf="examInfo" value="{{examInfo.gender}}" readonly>
+                </div>
+                <div class="col-md-3">
+                  <label for="validationCustom01" class="form-label user-label">Yas</label>
+                  <input type="text" class="form-control user-form" id="validationCustom01" *ngIf="examInfo" value="{{examInfo.age}}" readonly>
+                </div>
+                <div class="col-md-3">
+                  <label for="validationCustom01" class="form-label user-label">Telefon Numarası </label>
+                  <input type="text" class="form-control user-form" id="validationCustom01" *ngIf="examInfo" value="{{examInfo.contactnumber}}" readonly>
+                </div>
+                
+              </div>
+              <hr>
+              <div class="row my-1">
+                <div class="col-md-3">
+                  <label for="validationCustom01" class="form-label user-label">Doktor Adı</label>
+                  <input type="text" class="form-control user-form" id="validationCustom01" *ngIf="examInfo" value="{{doctor?.firstName}}" readonly>
+                </div>
+                <div class="col-md-3">
+                  <label for="validationCustom01" class="form-label user-label">Doktor Soyadı</label>
+                  <input type="text" class="form-control user-form" id="validationCustom01" *ngIf="examInfo" value="{{doctor?.lastName}}" readonly>
+                </div>
+
+              </div>
+            </div>
+            <div class="col  "  *ngIf="select==1">
+              <div class="card card-content ">
+                <div class="accordion m-2" id="accordionPanelsStayOpenExample">
+                  <div class="accordion-item" *ngFor="let disease of diseases_list; let j = index">
+                    <h2 class="accordion-header" id="heading{{j}}">
+                      <button class="accordion-button" 
+                              type="button" 
+                              data-bs-toggle="collapse" 
+                              [attr.data-bs-target]="'#collapse' + j" 
+                              aria-expanded="false" 
+                              [attr.aria-controls]="'collapse' + j">
+                      <div class="d-flex w-100 justify-content-between px-3">
+                        <span>{{ disease.diseases_name }}</span>
+                        <span class="text-end">{{ disease.report_date.slice(0,10) }}</span>                
+                      </div>
+                      </button>
+                    </h2>
+                    <div [id]="'collapse' + j" 
+                         class="accordion-collapse collapse" 
+                         [attr.aria-labelledby]="'heading' + j" 
+                         data-bs-parent="#accordionPanelsStayOpenExample">
+                      <div class="accordion-body">
+                        <strong>{{ disease.details }}</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+
+
+
+            </div>
+            <div class="col"  *ngIf="select==2"  >
+                <div class="card card-content">
+                  <h4 class="mb-4 text-center my-2">Kullandığınız İlaçlar</h4>
+                  <div class="list-group medicine-group ">
+                    <div *ngFor="let medicine of Medicines" class="list-group-item d-flex justify-content-between align-items-center medicine-group-item">
+                    <div>
+                        <h6 class="mb-1">{{ medicine.name }}</h6>
+                        <small class="badge ">{{ medicine.duration}}</small>
+                    </div>
+                    <span class="badge  rounded-pill">{{ medicine.dosage }}</span>
+                    </div>
+                  </div>
+                </div>
+                
+              
+              
+            </div>
+
+            <div class="col" *ngIf="select==3">
+            
+              <div class="row">
+                <div class="col">
+                  <div class="form-group">
+                    <label for="select-medicine">Medicine</label>
+                    <select class="form-control" [(ngModel)]="selectedMedicine">
+                      <option value="" disabled selected>Choose a medicine</option>
+                      <option *ngFor="let medicine of medicineList" [value]="medicine">{{ medicine }}</option>
+                    </select>
+                    
+                  </div>
+                </div>
+                <div class="col ">
+                  <label for="select-medicine">Dosage</label>
+                  <select class="form-control" [(ngModel)]="selectedDosage" >
+                    <option value="" disabled selected>Dosage</option>
+                    <option  value="500mg">500mg</option>
+                    <option  value="1000mg">1000mg</option>
+                    <option  value="1500mg">1500mg</option>
+                  </select>
+                </div>
+                <div class="col ">
+                  <label for="select-medicine">Duration </label>
+                  <select class="form-control"[(ngModel)]="selectedDuration" >
+                    <option value="" disabled selected>Duration</option>
+                    <option  value="Once">Once</option>
+                    <option  value="Twice">Twice</option>
+                    <option  value="Thrice">Thrice</option>
+                  </select>
+                </div>
+                <div class="col my-4 mx-2">
+                  <button class="btn " style="background-color: #003479; color: white;" (click)="addMedicine(selectedDosage,selectedDuration)">Ekle</button>
+                </div>
+              </div>
+              
+              <div class="row">
+                <div class="medicine-grid " *ngIf="patient_medicineList.length > 0">
+                  <div class="medicine-item" *ngFor="let medicine of patient_medicineList">
+                    <span title="{{medicine.name}},{{medicine.dosage}},{{medicine.duration}}">{{ medicine.name }}</span>
+                    <button class="btn btn-danger btn-sm" (click)="removeMedicine(medicine)">Remove</button>
+                  </div>
+                  
+                </div>
+              </div>
+              <div class=" position-absolute bottom-0 end-0 mb-3" *ngIf="patient_medicineList.length > 0">
+                <button class="btn btn-success  me-4" (click)="showModal()">Reçeteyi Yaz</button>
+              </div>
+              <div *ngIf="isModalVisible" class="modal-overlay" >
+                <div class="modal-card">   
+                  <button class="close-btn" (click)="hideModal()">X</button>     
+                  <div class="card" style="height: 40vh;">
+                    <div class="card-body">
+                      <div class="row">
+                        <div class="col">
+                          <strong>İlaçlar</strong>
+                        </div>
+                        <div class="col">
+                          <strong>Dosage</strong>
+                        </div>
+                        <div class="col">
+                          <strong>Duration</strong>
+                        </div>
+                        </div>
+                      <hr>
+                      <div *ngFor="let medicine of patient_medicineList">
+                        <div class="row">
+                          <div class="col">
+                            <span >{{ medicine.name }}</span>
+                          </div>
+                          <div class="col">
+                            <span >{{ medicine.dosage }}</span>
+                          </div>
+                          <div class="col">
+                            <span >{{ medicine.duration }}</span>
+                          </div>
+                        </div>
+                      
+                        
+                        
+                        
+                      </div>
+                      <div class="end">
+                        <div class="row">
+                          <span>İmza</span>
+                          <span>{{doctor?.firstName}}  {{doctor?.lastName}}</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                  </div>  
+                  <button class="btn btn-success float-end my-2" (click)="writePrescription()">Reçeteyi Onayla</button>      
+                </div>
+              </div>       
+                            
+            </div>
+            <div class="col" *ngIf="select==4">
+              <div class="row my-2">
+                <form>
+                  <div class="d-flex flex-wrap gap-3">
+                    <div class="form-check" *ngFor="let bloodtest of bloodtestname_list; let i = index">
+                      <input class="form-check-input"  type="checkbox" id="{{i}}" name="{{i}}" 
+                        [value]="bloodtest.test_name"
+                        [checked]="selectedTests.includes(bloodtest.test_name)" 
+                        (change)="onCheckboxChange($event, bloodtest.test_name)">
+                      <label class="form-check-label" for="{{i}}">
+                        {{ bloodtest.test_name }} <!-- Kan testi adı veya açıklaması burada -->
+                      </label>
+                    </div>                      
+                  </div>
+                  <button type="button " class="btn sidebar-item float-end  mt-3" (click)="requestBloodTest()">Gönder</button>
+                </form>
+              </div>
+              
+              
+              
+            </div>
+            <div class="col" *ngIf="select==5">
+              <div class="accordion my-1" id="myAccordion" *ngIf="groupedDataKeys">
+                <div class="accordion-item" *ngFor="let key of groupedDataKeys; let i = index">
+                  <!-- request_date, selectedDate ile eşleşiyorsa bu öğeyi göster -->
+                  <ng-container *ngIf="!selectedDate || selectedDate === groupedData[key][0].request_date">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button" type="button"
+                              data-bs-toggle="collapse"
+                              [attr.data-bs-target]="'#collapse' + i">
+                        {{ groupedData[key][0].request_date.slice(0, 10) }}
+                      </button>
+                    </h2>
+                    <div [id]="'collapse' + i" class="accordion-collapse collapse" data-bs-parent="#myAccordion">
+                      <div class="accordion-body">                                                          
+                        <table class="table">
+                            <thead>
+                              <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Process Name</th>
+                                <th scope="col">Result</th>
+                                <th scope="col">Reference Value</th>
+                                <th scope="col">Indicator</th>
+                                <th scope="col">Date</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr *ngFor="let item of groupedData[key]; let j = index" [ngClass]="{'table-danger': item.indicator !== 0}">
+                                <th scope="row">{{ j }}</th>
+                                <td>{{ item.test_name }}</td>
+                                <td>{{ item.result }}</td>
+                                <td>{{ item.range }}</td>
+                                <td>
+                                  <ng-container *ngIf="item.indicator === 1">
+                                    <i class="fa-solid fa-up-long"></i>
+                                  </ng-container>
+                                  <ng-container *ngIf="item.indicator === 0">
+                                    <i class="fa-solid fa-equals"></i>
+                                  </ng-container>
+                                  <ng-container *ngIf="item.indicator === -1">
+                                    <i class="fa-solid fa-down-long"></i>
+                                  </ng-container>
+                                </td>
+                                <td>{{ item.request_date.slice(0, 10) }}</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      </div>
+                    </div>
+                  </ng-container>
+                </div>
+              </div>
+            </div>
+            <div class="col" *ngIf="select==6">
+              <div class="row">
+                <div class="col-4">
+                  <div class="container  mt-1">
+                    
+                    <div class="body-container position-relative">
+                      <!-- İnsan Vücudu Görseli -->
+                      <img src="/assets/images/humanbody.png" alt="İnsan Vücudu" class="img-fluid" id="human-body">
+                  
+                        <!-- Seçilebilir Alanlar -->
+                      <button class="body-part" id="head" (click)="onBodyPartClick('Kafa')" style="top: 7%; left: 50%;">Kafa</button>
+                      <button class="body-part" id="chest" (click)="onBodyPartClick('Göğüs')" style="top: 25%; left: 50%;">Göğüs</button>
+                      <button class="body-part" id="waist" (click)="onBodyPartClick('Bel')" style="top: 40%; left: 50%;">Bel</button>
+                      <button class="body-part" id="arm" (click)="onBodyPartClick('Sağ Kol')" style="top: 30%; left: 75%;">Sağ Kol</button>
+                      <button class="body-part" id="arm" (click)="onBodyPartClick('Sol Kol')" style="top: 30%; left: 25%;">Sol Kol</button>
+                      <button class="body-part" id="hand" (click)="onBodyPartClick('Sağ El')" style="top: 47%; left: 80%;">Sağ El</button>
+                      <button class="body-part" id="hand" (click)="onBodyPartClick('Sol El')" style="top: 47%; left: 20%;">Sol El</button>
+                      <button class="body-part" id="leg" (click)="onBodyPartClick('Sol Bacak')" style="top: 70%; left: 35%;">Sol Bacak</button>
+                      <button class="body-part" id="leg" (click)="onBodyPartClick('Sağ Bacak')" style="top: 70%; left: 65%;">Sağ Bacak</button>
+                      <button class="body-part" id="foot" (click)="onBodyPartClick('Sol Ayak')" style="top: 95%; left: 35%;">Sol Ayak</button>
+                      <button class="body-part" id="foot" (click)="onBodyPartClick('Sağ Ayak')" style="top: 95%; left: 65%;">Sağ Ayak</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-5">
+                  
+                    <div class="medicine-grid mt-3" *ngIf="selectedBodyArea.length > 0">
+                      <div class="medicine-item" *ngFor="let select of selectedBodyArea">
+                        <span  >{{ select }}</span>
+                        <button class="btn btn-danger btn-sm" (click)="removeBodyPart(select)">Remove</button>
+                      </div>
+                    </div>
+                  
+                </div>
+                <div class="col">
+                  <button class="btn btn-primary">Kaydet</button>
+                </div>
+              </div>
+
+            </div>
+            <div class="col" *ngIf="select==7">
+              <div class="container">
+                <div class="card">
+                  <div class="card-header sidebar-item text-white">
+                    <h5 class="mb-0">Rapor Yazma Alanı</h5>
+                  </div>
+                  <div class="card-body">
+                    <form>                    
+                      <div class="mb-1">
+                        <label for="patientName" class="form-label">Hasta Adı</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="patientName"
+                          placeholder="{{examInfo?.patient_name}} {{examInfo?.patient_lastname}}"
+                          readonly
+                        />
+                      </div>
+                  
+                    
+                      <div class="mb-1">
+                        <label for="reportTitle" class="form-label">Tanımlanan Hastalık</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="reportTitle"
+                          placeholder="Rapor başlığı"
+                          [(ngModel)]="reportData_illness"
+                          name="reportTitle"
+                        />
+                      </div>
+                  
+                      
+                      <div class="mb-1">
+                        <label for="reportDetails" class="form-label">Rapor Detayları</label>
+                        <textarea
+                          class="form-control"
+                          id="reportDetails"
+                          rows="4"
+                          placeholder="Detayları buraya yazın..."
+                          [(ngModel)]="reportData_details"
+                          name="reportDetails"
+                        ></textarea>
+                      </div>
+                  
+                     
+                      <div class="d-flex justify-content-between ">
+                        <button 
+                        type="reset" 
+                        class="btn btn-secondary"
+                        (click)="clearReport()"
+                        >
+                        Temizle</button>
+                        <button
+                          type="submit"
+                          class="btn sidebar-item"
+                          (click)="writeReport()"
+                        >
+                          Kaydet
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+      
+      
+    
+      
+    
+    <app-footer></app-footer>
+
+
+    

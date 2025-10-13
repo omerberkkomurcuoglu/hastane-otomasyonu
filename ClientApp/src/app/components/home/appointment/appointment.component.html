@@ -1,0 +1,83 @@
+<app-navbar></app-navbar>
+<div class="row w-100">
+    <div class="col">
+        <app-sidebar></app-sidebar>
+    </div>
+    <div class="col my-1">
+      <div class="card  rounded-lg p-4">
+        <div class="card-body text-center">
+            <h5 class="card-title mb-4">Randevu Seç</h5>
+    
+            <!-- Bölüm Seçimi -->
+            <select class="form-select mb-4" aria-label="Bolum Sec" [(ngModel)]="selectedDepartment" (change)="fetchDoctorById(selectedDepartment)">
+                <option value="" disabled selected>Bolum Sec</option>
+                <option *ngFor="let department of departments" [value]="department.department_id">
+                    {{ department.department }}
+                </option>
+            </select>
+    
+            <!-- Doktor Seçimi -->
+            <select class="form-select mb-4" aria-label="Doktor Sec" [(ngModel)]="selectedDoctor">
+                <option value="" disabled selected>Doktor Sec</option>
+                <option *ngFor="let doctor of doctors" [value]="doctor.doctor_id">
+                    {{ doctor.doctor_name }} {{ doctor.doctor_lastname }}
+                </option>
+            </select>
+    
+            <!-- Tarih Seçimi -->
+            <div class="mb-3">
+                <input class="form-control mb-2" placeholder="yyyy-mm-dd" [(ngModel)]="model" (ngModelChange)="onDateSelect()" ngbDatepicker #d="ngbDatepicker" />
+                <button class="btn btn-outline-secondary bi bi-calendar3" (click)="d.toggle()" type="button"></button>
+            </div>
+    
+            <!-- Sorgula Butonu -->
+            <button class="btn btn-primary float-end mt-3" (click)="getAppointmentHour()">Sorgula</button>
+        </div>
+    </div>
+    
+        
+    </div>
+    <div class="col-7 my-1">
+        <div class="card card-form">
+          <div class="card-body">
+            <div class="d-flex align-content-around flex-wrap">
+              
+              <div *ngFor="let hour of appointmentHours" class="p-2 m-3">
+                <div *ngIf="hour.status==1">
+                <button  disabled class="btn btn-secondary">{{hour.time  | slice:0:5}}</button>
+              </div>
+              <div *ngIf="hour.status==0">
+                <button class="btn btn-primary" (click)="showModal(hour.time)">{{hour.time | slice:0:5}}</button>
+              </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>    
+    <div *ngIf="isModalVisible" class="modal-overlay">
+      <div class="modal-card">       
+        <div class="card">
+          <div class="card-head d-flex justify-content-end">
+            <button class="close-btn btn btn-light" (click)="closeModal()">X</button>
+          </div>
+          <div class="card-body text-center">
+            <div *ngIf="selectedDoctorData">
+              <h5 class="card-title">{{ selectedDoctorData.doctor_name }} {{ selectedDoctorData.doctor_lastname }}</h5>
+              <p class="card-text">
+                <span class="badge bg-info me-1">{{ selectedTime | slice:0:5 }}</span>
+                <span class="badge bg-success">{{ model?.day }}/{{ model?.month }}/{{ model?.year }}</span>
+              </p>
+            </div>
+          </div>
+          <div class="card-footer text-center">
+            <button class="btn btn-primary w-100" (click)="saveAppointment()">Randevu Al</button>
+          </div>
+        </div>       
+      </div>
+      
+    </div>
+
+
+
+</div>
+<app-footer></app-footer>

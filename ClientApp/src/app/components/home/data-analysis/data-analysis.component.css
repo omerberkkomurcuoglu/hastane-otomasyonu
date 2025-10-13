@@ -1,0 +1,49 @@
+.container {
+    display: flex;
+}
+.card{
+    height: 49vh;
+    overflow-y: auto;
+}
+
+  
+
+.sidebar ul {
+list-style-type: none;
+padding: 0;
+}
+
+  .sidebar li {
+    padding: 10px;
+    margin: 5px 0;
+    cursor: pointer;
+    background-color: #003479;
+    color: white;
+    text-align: center;
+    border-radius: 5px;
+  }
+  
+  .sidebar li:hover {
+    background-color: #0056b3;
+  }
+  
+  .content {
+    width: 80%;
+    padding-left: 1rem;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+  }
+  
+  table, th, td {
+    border: 1px solid #ddd;
+  }
+  
+  th, td {
+    padding: 8px;
+    text-align: left;
+  }
+  

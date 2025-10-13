@@ -1,0 +1,7 @@
+<div [@slideIn] *ngIf="getSwitchInOrUp()">
+    <app-sign-in></app-sign-in>
+  </div>
+  <div [@slideIn] *ngIf="!getSwitchInOrUp()">
+    <app-sign-up></app-sign-up>
+  </div>
+  

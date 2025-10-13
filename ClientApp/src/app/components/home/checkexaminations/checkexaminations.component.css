@@ -1,0 +1,201 @@
+
+.sidebar-item:hover{
+cursor: pointer;
+}
+.sidebar-item{
+  background-color: #003479;
+  color: white;
+}
+.bg-sidebar{
+  background-color: #899eb8;
+  color: white;
+}
+
+.medicine-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Grid kolonları için esnek düzen */
+    gap: 15px; /* Hücreler arasındaki boşluk */
+    padding: 10px;
+  }
+
+
+.medicine-item {
+  background-color: rgb(230, 222, 222);  
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  
+}
+
+.medicine-item button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.medicine-item button:hover {
+  background-color: #c82333;
+}
+
+  /* Modal overlay to cover the entire screen */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Dark background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* To make sure the modal is on top */
+  }
+  
+/* Modal content styling */
+.modal-card {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  width: 100%;
+}
+  
+  /* Card header */
+.card-head {
+  display: flex;
+  justify-content: flex-end;
+}
+  
+  /* Close button */
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #333;
+  }
+  
+
+
+.body-container {
+  position: relative;
+  display: inline-block;
+  max-width: 220px; /* Maksimum genişlik ayarı */
+  width: 100%; /* Ekran boyutuna göre ölçeklensin */
+}
+
+#human-body {
+  width: 100%; /* Görüntüyü kapsayıcıya sığdır */
+  height: auto;
+  object-fit: contain; /* Orantıyı koru */
+  
+}
+
+.body-part {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background-color: rgba(0, 123, 255, 0.7); /* Bootstrap Primary Renk */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-size: 8px;
+}
+
+.body-part:hover {
+  background-color: rgba(0, 123, 255, 1); /* Daha koyu bir mavi */
+}
+
+.form-label {
+  font-weight: bold;
+  color: #003479;
+}
+
+.user-form {
+  border-radius: 5px;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #003479;
+  
+}
+.user-form:hover {
+  border-color: #003479;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+input[readonly] {
+  background-color: #e9f0fc;
+  cursor:auto;
+}
+
+hr {
+  border-top: 1px solid #dcdcdc; /* İnce ve açık gri bir çizgi */
+}
+
+
+
+.card-content{
+  overflow-y: auto;
+  max-height: 47vh;
+}
+
+.accordion-button{
+  background-color:#003479;
+  color: aliceblue;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 400;
+}
+
+.badge {
+  font-size: 0.9rem;
+  background-color: #003479;
+}
+
+.end{
+  position: absolute;
+  bottom: 40px;
+  right: 10px;
+}
+
+
+.d-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+form {
+  background-color: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Styling for each checkbox wrapper */
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #333;
+}
+
+/* Styling for the checkbox input */
+.form-check-input {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 2px solid #003479;
+  accent-color: #003479;  /* Modern way to style checkboxes */
+}
+
+/* Styling for the label */
+.form-check-label {
+  font-weight: 500;
+  color: #003479;
+}

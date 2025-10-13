@@ -1,0 +1,17 @@
+<div class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6 text-center">
+        <!-- Sayfa Bulunamadı Başlığı -->
+        <div class="error-container">
+          <h1 class="display-4 text-danger">404</h1>
+          <h2 class="text-muted">Sayfa Bulunamadı</h2>
+          <p class="lead">Aradığınız sayfa mevcut değil. Lütfen aşağıdaki butona tıklayarak ana sayfaya dönün.</p>
+          <!-- Ana Sayfaya Dön Butonu -->
+          <button class="btn btn-primary btn-lg" [routerLink]="control ? ['/home'] : ['']">
+            <i class="bi bi-house-door"></i> Ana Sayfaya Dön
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  

@@ -1,0 +1,122 @@
+.form-select{
+    padding-top: 5px;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Saydam arka plan */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+  
+  .modal-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    position: relative;
+  }
+  
+  .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  
+.card {
+  height: 59vh;
+  background-color: #fff;
+  border-radius: 15px;
+  box-shadow: 0px 4px 8px rgba(247, 244, 244, 0.1);
+  padding: 15px;
+}
+@media (max-height: 767px) {
+  /* Bu kural, ekran genişliği 767px veya daha dar olduğunda uygulanır */
+  .card-form {
+    
+    
+    overflow-y: scroll;
+  }
+  .card{
+    height: 76vh;
+  }
+  
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0;
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.form-select {
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+input.form-control {
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 1rem;
+}
+
+.btn {
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background-color: #003479;
+    border: none;
+    color: white;
+    padding: 10px 15px;
+}
+
+.btn-outline-secondary {
+    border-radius: 50%;
+    background-color: transparent;
+    border: 2px solid #ccc;
+    padding: 10px;
+}
+
+.bi-calendar3 {
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+.btn-primary:hover {
+  background-color: #002d66; /* Hover rengini koyulaştırıyoruz */
+}
+.d-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.p-2 {
+  padding: 0.5rem;
+}
+
+.m-3 {
+  margin: 1rem;
+}

@@ -1,0 +1,86 @@
+<app-navbar></app-navbar>
+<div class="d-flex w-70">
+    <div class="flex-shrink-0" style="flex-basis: 19.3%;">
+    <app-sidebar></app-sidebar>
+    </div>
+
+    <div class="flex-grow-1 px-3">
+        <div class="card" *ngIf="patient_list">
+            <div class="card-header text-center">
+              <h2>Kayıtlı Hasta Bilgileri</h2>
+            </div>
+            <div class="card-body" style="max-height: 387px; overflow-y: auto;">
+              <table class="table table-striped table-bordered">
+                <thead class="table-light text-center">
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">First</th>
+                    <th scope="col">Last</th>
+                    <th scope="col">Age</th>
+                    <th scope="col">Gender</th>
+                    <th scope="col">Date of Birth</th>
+                    <th scope="col">Citizenship No</th>
+                    <th scope="col">Contact Number</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let patient of patient_list; let i = index;">
+                    <th scope="row">{{ i + 1 }}</th>
+                    <td *ngIf="!isEditMode || selectedId !== patient.id">{{ patient.firstName }}</td>
+                    <td *ngIf="isEditMode && selectedId === patient.id">
+                      <input type="text" [(ngModel)]="patient.firstName" class="form-control" />
+                    </td>
+                    <td *ngIf="!isEditMode || selectedId !== patient.id">{{ patient.lastName }}</td>
+                    <td *ngIf="isEditMode && selectedId === patient.id">
+                      <input type="text" [(ngModel)]="patient.lastName" class="form-control" />
+                    </td>
+                    <td >{{ patient.age }}</td>
+                    
+                    <td *ngIf="!isEditMode || selectedId !== patient.id">{{ patient.gender }}</td>
+                    <td *ngIf="isEditMode && selectedId === patient.id">
+                        <select [(ngModel)]="patient.gender" class="form-control">
+                        <option [value]="patient.gender" selected>{{patient.gender}}</option>
+                          <option value="Male" [selected]="patient.gender === 'Male'">Male</option>
+                          <option value="Female" [selected]="patient.gender === 'Female'">Female</option>
+                          <option value="Other" [selected]="patient.gender === 'Other'">Other</option>
+                        </select>
+                      </td>
+                    <td *ngIf="!isEditMode || selectedId !== patient.id">{{ patient.dateOfBirth.slice(0, 10) }}</td>
+                    <td *ngIf="isEditMode && selectedId === patient.id">
+                        <input type="date" [(ngModel)]="patient.dateOfBirth" class="form-control" />
+                    </td>
+
+                    <td >{{ patient.citizenshipNo}}</td>
+                    
+                    <td *ngIf="!isEditMode || selectedId !== patient.id">{{ patient.contactNumber }}</td>
+                    <td *ngIf="isEditMode && selectedId === patient.id">
+                      <input type="text" [(ngModel)]="patient.contactNumber" class="form-control" />
+                    </td>
+                    <td class="text-center">
+                      <div *ngIf="!isEditMode || selectedId !== patient.id">
+                        <button class="btn btn-primary btn-sm m-1" (click)="toggleEditMode(patient.id)">Güncelle</button>
+                        <button class="btn btn-danger btn-sm" >Sil</button>
+                      </div>
+                      <div *ngIf="isEditMode && selectedId === patient.id" class="">
+                        <button class="btn btn-success btn-sm m-1" (click)="savePatient()">Kaydet</button>
+                        <button class="btn btn-secondary btn-sm " (click)="cancelEdit()">İptal</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+        
+          
+          
+    
+    </div>
+</div>
+
+<app-footer></app-footer>
+
+  
+  

@@ -1,0 +1,88 @@
+<app-navbar></app-navbar>
+<div class="d-flex">
+  <div class="flex-shrink-0" style="flex-basis: 19.3%;">
+      <app-sidebar ></app-sidebar>
+  </div>
+
+  <div class="flex-grow-1 px-3 ">
+    <div class="row my-1">
+      <div class="card">
+        <div class="card-header">
+          <select class="form-select " aria-label="Default select example" [(ngModel)]="selectedDate">
+            <option value="">Hepsi</option>
+            <option *ngFor="let key of uniqueDates_list" [value]="key">
+                {{ key.slice(0, 10) }}
+            </option>
+          </select>
+        </div>
+        <div class="card-body">            
+          <div class="accordion my-2 " id="myAccordion" *ngIf="groupedDataKeys">
+            <div class="accordion-item" *ngFor="let key of groupedDataKeys; let i = index">
+              <!-- request_date, selectedDate ile eşleşiyorsa bu öğeyi göster -->
+              <ng-container *ngIf="!selectedDate || selectedDate === groupedData[key][0].request_date">
+                <h2 class="accordion-header">
+                  <button class="accordion-button my-2" type="button"
+                          data-bs-toggle="collapse"
+                          [attr.data-bs-target]="'#collapse' + i">
+                    {{ groupedData[key][0].request_date.slice(0, 10) }}
+                  </button>
+                </h2>
+                <div [id]="'collapse' + i" class="accordion-collapse collapse" data-bs-parent="#myAccordion">
+                  <div class="accordion-body">                                                          
+                    <table class="table">
+                        <thead>
+                          <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Process Name</th>
+                            <th scope="col">Result</th>
+                            <th scope="col">Reference Value</th>
+                            <th scope="col">Indicator</th>
+                            <th scope="col">Date</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let item of groupedData[key]; let j = index" [ngClass]="{'table-danger': item.indicator !== 0}">
+                            <th scope="row">{{ j }}</th>
+                            <td>{{ item.test_name }}</td>
+                            <td>{{ item.result }}</td>
+                            <td>{{ item.range }}</td>
+                            <td>
+                              <ng-container *ngIf="item.indicator === 1">
+                                <i class="fa-solid fa-up-long"></i>
+                              </ng-container>
+                              <ng-container *ngIf="item.indicator === 0">
+                                <i class="fa-solid fa-equals"></i>
+                              </ng-container>
+                              <ng-container *ngIf="item.indicator === -1">
+                                <i class="fa-solid fa-down-long"></i>
+                              </ng-container>
+                            </td>
+                            <td>{{ item.request_date.slice(0, 10) }}</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                  </div>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </div>   
+      
+    
+    </div>
+   
+        
+
+
+      
+
+  </div>
+
+    
+    
+    
+    
+
+</div>
+<app-footer></app-footer>
