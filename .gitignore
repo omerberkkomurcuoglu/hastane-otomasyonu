@@ -10,8 +10,7 @@ packages/
 *.nupkg
 
 
-# SQL Server yedek dosyalarını hariç tut
-*.bak
+
 
 ## Ignore project build outputs
 [Bb]in/

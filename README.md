@@ -28,6 +28,12 @@ Projeyi yerel makinenizde çalıştırmak için aşağıdaki adımları sırası
 ### **1. Veritabanı Kurulumu**
 1.  **SQL Server Management Studio (SSMS)** programını açın.
 2.  `hospitalDb.bak` dosyasını kullanarak veritabanını geri yükleyin (Restore Database). Bu işlem `hospitalDb` adında bir veritabanı oluşturacaktır.
+3. ER Diyagramı
+
+Aşağıda projenin temel veritabanı ilişkilerini gösteren ER diyagramı yer almaktadır:
+
+![ER Diyagramı](er.png) 
+
 
 ### **2. Backend (ServerApp) Kurulumu**
 1.  Projeyi Visual Studio ile açın.
