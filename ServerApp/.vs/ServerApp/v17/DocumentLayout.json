@@ -1,0 +1,101 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\berkk\\OneDrive\\Masa\u00FCst\u00FC\\220707080_\u00D6merBerkK\u00F6m\u00FCrc\u00FCo\u011Flu\\ServerApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{40EDF083-BD61-422A-B769-9FCA7A08F90D}|ServerApp\\ServerApp.csproj|c:\\users\\berkk\\onedrive\\masa\u00FCst\u00FC\\220707080_\u00F6merberkk\u00F6m\u00FCrc\u00FCo\u011Flu\\serverapp\\serverapp\\service\\doctorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{40EDF083-BD61-422A-B769-9FCA7A08F90D}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\service\\doctorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{40EDF083-BD61-422A-B769-9FCA7A08F90D}|ServerApp\\ServerApp.csproj|c:\\users\\berkk\\onedrive\\masa\u00FCst\u00FC\\220707080_\u00F6merberkk\u00F6m\u00FCrc\u00FCo\u011Flu\\serverapp\\serverapp\\repository\\doctorrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{40EDF083-BD61-422A-B769-9FCA7A08F90D}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\repository\\doctorrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{40EDF083-BD61-422A-B769-9FCA7A08F90D}|ServerApp\\ServerApp.csproj|c:\\users\\berkk\\onedrive\\masa\u00FCst\u00FC\\220707080_\u00F6merberkk\u00F6m\u00FCrc\u00FCo\u011Flu\\serverapp\\serverapp\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{40EDF083-BD61-422A-B769-9FCA7A08F90D}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{40EDF083-BD61-422A-B769-9FCA7A08F90D}|ServerApp\\ServerApp.csproj|c:\\users\\berkk\\onedrive\\masa\u00FCst\u00FC\\220707080_\u00F6merberkk\u00F6m\u00FCrc\u00FCo\u011Flu\\serverapp\\serverapp\\serverapp.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
+      "RelativeMoniker": "D:0:0:{40EDF083-BD61-422A-B769-9FCA7A08F90D}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\serverapp.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{40EDF083-BD61-422A-B769-9FCA7A08F90D}|ServerApp\\ServerApp.csproj|c:\\users\\berkk\\onedrive\\masa\u00FCst\u00FC\\220707080_\u00F6merberkk\u00F6m\u00FCrc\u00FCo\u011Flu\\serverapp\\serverapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{40EDF083-BD61-422A-B769-9FCA7A08F90D}|ServerApp\\ServerApp.csproj|solutionrelative:serverapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DoctorService.cs",
+              "DocumentMoniker": "C:\\Users\\berkk\\OneDrive\\Masa\u00FCst\u00FC\\220707080_\u00D6merBerkK\u00F6m\u00FCrc\u00FCo\u011Flu\\ServerApp\\ServerApp\\Service\\DoctorService.cs",
+              "RelativeDocumentMoniker": "ServerApp\\Service\\DoctorService.cs",
+              "ToolTip": "C:\\Users\\berkk\\OneDrive\\Masa\u00FCst\u00FC\\220707080_\u00D6merBerkK\u00F6m\u00FCrc\u00FCo\u011Flu\\ServerApp\\ServerApp\\Service\\DoctorService.cs",
+              "RelativeToolTip": "ServerApp\\Service\\DoctorService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-04T20:56:06.198Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DoctorRepository.cs",
+              "DocumentMoniker": "C:\\Users\\berkk\\OneDrive\\Masa\u00FCst\u00FC\\220707080_\u00D6merBerkK\u00F6m\u00FCrc\u00FCo\u011Flu\\ServerApp\\ServerApp\\Repository\\DoctorRepository.cs",
+              "RelativeDocumentMoniker": "ServerApp\\Repository\\DoctorRepository.cs",
+              "ToolTip": "C:\\Users\\berkk\\OneDrive\\Masa\u00FCst\u00FC\\220707080_\u00D6merBerkK\u00F6m\u00FCrc\u00FCo\u011Flu\\ServerApp\\ServerApp\\Repository\\DoctorRepository.cs",
+              "RelativeToolTip": "ServerApp\\Repository\\DoctorRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAB9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-04T20:00:05.461Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ServerApp.http",
+              "DocumentMoniker": "C:\\Users\\berkk\\OneDrive\\Masa\u00FCst\u00FC\\220707080_\u00D6merBerkK\u00F6m\u00FCrc\u00FCo\u011Flu\\ServerApp\\ServerApp\\ServerApp.http",
+              "RelativeDocumentMoniker": "ServerApp\\ServerApp.http",
+              "ToolTip": "C:\\Users\\berkk\\OneDrive\\Masa\u00FCst\u00FC\\220707080_\u00D6merBerkK\u00F6m\u00FCrc\u00FCo\u011Flu\\ServerApp\\ServerApp\\ServerApp.http",
+              "RelativeToolTip": "ServerApp\\ServerApp.http",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
+              "WhenOpened": "2025-01-04T20:08:28.508Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\berkk\\OneDrive\\Masa\u00FCst\u00FC\\220707080_\u00D6merBerkK\u00F6m\u00FCrc\u00FCo\u011Flu\\ServerApp\\ServerApp\\appsettings.json",
+              "RelativeDocumentMoniker": "ServerApp\\appsettings.json",
+              "ToolTip": "C:\\Users\\berkk\\OneDrive\\Masa\u00FCst\u00FC\\220707080_\u00D6merBerkK\u00F6m\u00FCrc\u00FCo\u011Flu\\ServerApp\\ServerApp\\appsettings.json",
+              "RelativeToolTip": "ServerApp\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-01-04T20:08:26.589Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\berkk\\OneDrive\\Masa\u00FCst\u00FC\\220707080_\u00D6merBerkK\u00F6m\u00FCrc\u00FCo\u011Flu\\ServerApp\\ServerApp\\Program.cs",
+              "RelativeDocumentMoniker": "ServerApp\\Program.cs",
+              "ToolTip": "C:\\Users\\berkk\\OneDrive\\Masa\u00FCst\u00FC\\220707080_\u00D6merBerkK\u00F6m\u00FCrc\u00FCo\u011Flu\\ServerApp\\ServerApp\\Program.cs",
+              "RelativeToolTip": "ServerApp\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-04T20:08:19.949Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

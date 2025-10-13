@@ -1,0 +1,43 @@
+# Visual Studio / ASP.NET Core
+## Ignore Visual Studio temporary files, build results, and user-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Ignore NuGet packages folder
+packages/
+*.nupkg
+
+
+# SQL Server yedek dosyalarını hariç tut
+*.bak
+
+## Ignore project build outputs
+[Bb]in/
+[Oo]bj/
+
+## Ignore secrets and settings files that should not be committed
+appsettings.Development.json
+appsettings.json
+# UYARI: Eğer appsettings.json dosyasında HASSAS BİLGİ (şifre vb.) YOKSA bu satırı silebilirsiniz.
+# Ancak bağlantı dizeleri gibi bilgiler içeriyorsa kesinlikle GİT'e gönderilmemelidir.
+
+# Angular / Node.js
+## Ignore node_modules directory
+node_modules/
+/ClientApp/node_modules/
+
+## Ignore build output and temporary files
+dist/
+tmp/
+*.log
+npm-debug.log*
+
+## Ignore environment files
+.env
+/ClientApp/.env
+
+# Operating System Files
+.DS_Store
+Thumbs.db
